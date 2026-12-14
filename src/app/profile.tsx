@@ -91,6 +91,8 @@ export default function ProfileScreen() {
     return <Redirect href="/login" />;
   }
 
+  const userId = user.uid;
+
   function updateField<K extends keyof LocalProfileDraft>(key: K, value: LocalProfileDraft[K]) {
     setDraft((current) => ({ ...current, [key]: value }));
     setFormError(null);
@@ -121,7 +123,7 @@ export default function ProfileScreen() {
         FOCUS_OPTIONS.find((option) => option.value === result.profile!.focus)?.label ??
         result.profile.focus;
 
-      await updateUserProfile(user.uid, {
+      await updateUserProfile(userId, {
         displayName: result.profile.displayName,
         city: result.profile.city,
         level: result.profile.level,
